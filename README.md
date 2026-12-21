@@ -5,7 +5,7 @@
 A remote control for the **Lab599 TX-500MP** and the **TX-500 Discovery**, for **Android** and **Windows**. It talks
 to the radio over the Lab599 CAT protocol, in the style of the radios' own blue LCD, with a layout for each model.
 
-> **This is a beta (0.9.2).** It controls a transmitter. Read [Safety](#safety) before the first test, and
+> **This is a beta (0.9.3).** It controls a transmitter. Read [Safety](#safety) before the first test, and
 > [What has not been tested yet](#what-has-not-been-tested-yet-please-help) to see where your help is wanted.
 
 By HB9DUT. Not affiliated with, endorsed by, or supported by Lab599. This repository holds the documentation
@@ -25,8 +25,8 @@ compare them after the download if you like.
 
 | Platform | File |
 |---|---|
-| Android | `TX500Remote-0.9.2-beta.apk` |
-| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.2-beta.exe` |
+| Android | `TX500Remote-0.9.3-beta.apk` |
+| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.3-beta.exe` |
 
 ## Requirements
 
@@ -57,7 +57,7 @@ TX500 Remote > Uninstall*.
 
 ### Windows
 
-1. Download `TX500Remote-Setup-0.9.2-beta.exe` and run it.
+1. Download `TX500Remote-Setup-0.9.3-beta.exe` and run it.
 2. The installer is **not code-signed**, so Windows SmartScreen may say "Windows protected your PC": click
    *More info*, then *Run anyway*.
 3. Read and accept the licence agreement. The program is installed for your own user (no administrator
