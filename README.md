@@ -5,7 +5,7 @@
 A remote control for the **Lab599 TX-500MP** and the **TX-500 Discovery**, for **Android** and **Windows**. It talks
 to the radio over the Lab599 CAT protocol, in the style of the radios' own blue LCD, with a layout for each model.
 
-> **This is a beta (0.9.3).** It controls a transmitter. Read [Safety](#safety) before the first test, and
+> **This is a beta (0.9.4).** It controls a transmitter. Read [Safety](#safety) before the first test, and
 > [What has not been tested yet](#what-has-not-been-tested-yet-please-help) to see where your help is wanted.
 
 By HB9DUT. Not affiliated with, endorsed by, or supported by Lab599. This repository holds the documentation
@@ -25,8 +25,8 @@ compare them after the download if you like.
 
 | Platform | File |
 |---|---|
-| Android | `TX500Remote-0.9.3-beta.apk` |
-| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.3-beta.exe` |
+| Android | `TX500Remote-0.9.4-beta.apk` |
+| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.4-beta.exe` |
 
 ## Requirements
 
@@ -57,7 +57,7 @@ TX500 Remote > Uninstall*.
 
 ### Windows
 
-1. Download `TX500Remote-Setup-0.9.3-beta.exe` and run it.
+1. Download `TX500Remote-Setup-0.9.4-beta.exe` and run it.
 2. The installer is **not code-signed**, so Windows SmartScreen may say "Windows protected your PC": click
    *More info*, then *Run anyway*.
 3. Read and accept the licence agreement. The program is installed for your own user (no administrator
@@ -132,7 +132,7 @@ The radio's clock is set from the phone once per connection.
   | CTCSS (TX-500MP) | on / off (FM only) | tone |
   | DIF | on / off | |
   | PWR | minimum / maximum power | power slider |
-  | TUNE (TX-500MP) | tune (**the radio transmits**) | tuner bypass |
+  | TUNE (TX-500MP) | tune (**the radio transmits**); again while tuning: stop | tuner bypass |
   | BAND + / - (Discovery) | band up / down | |
 
   Functions that do not exist in the current mode are greyed out (for example VOX and CMR in CW). The
@@ -150,7 +150,7 @@ This app controls a transmitter. Please read this before the first test.
 - The only key that makes the radio transmit is **TUNE** on the TX-500MP (the tuner sends a short carrier).
   The app never sends the transmit command on its own, not even while connecting.
 - DTR and RTS of a USB serial port are forced off, because some drivers switch them on and that keys the radio.
-- The app sends `RX;` when it connects, disconnects, goes to the background or loses the link. If the link
+- The app switches the transmit tone off and goes back to receive (`TO0;RX;`) when it connects, disconnects, goes to the background or loses the link. A tuning run is stopped after 15 s at the latest. If the link
   breaks while the radio transmits, the app can no longer reach it: keep the radio's own controls in reach.
 - You are responsible for operating your station within the rules of your licence.
 - Always remember: The DUT in HB9DUT stands for "Device Under Test" 😁
@@ -163,7 +163,7 @@ CMR and MON, the mic and DIG levels, and TUNE on the TX-500MP.
 
 **Not yet confirmed**, so please try them and report what you see:
 
-- The **SWR** display while transmitting: the conversion from the radio's 0 to 30 dots to a number is a guess
+- The **SWR** display while transmitting: since 0.9.4 it uses the scale of Lab599's own app (1 + dots / 2.92); please compare it with an external SWR meter
 - Keyer speed and CTCSS tone
 - Bluetooth with the original **LiNK500MP** (before the MK2): expected to work like the MK2 and MK3
 - Discovery: **SPLIT**, VFO copy, and the VFO B mode display
