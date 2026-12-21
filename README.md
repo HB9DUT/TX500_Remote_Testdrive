@@ -5,7 +5,7 @@
 A remote control for the **Lab599 TX-500MP** and the **TX-500 Discovery**, for **Android** and **Windows**. It talks
 to the radio over the Lab599 CAT protocol, in the style of the radios' own blue LCD, with a layout for each model.
 
-> **This is a beta (0.9.4).** It controls a transmitter. Read [Safety](#safety) before the first test, and
+> **This is a beta (0.9.5).** It controls a transmitter. Read [Safety](#safety) before the first test, and
 > [What has not been tested yet](#what-has-not-been-tested-yet-please-help) to see where your help is wanted.
 
 By HB9DUT. Not affiliated with, endorsed by, or supported by Lab599. This repository holds the documentation
@@ -25,8 +25,8 @@ compare them after the download if you like.
 
 | Platform | File |
 |---|---|
-| Android | `TX500Remote-0.9.4-beta.apk` |
-| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.4-beta.exe` |
+| Android | `TX500Remote-0.9.5-beta.apk` |
+| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.5-beta.exe` |
 
 ## Requirements
 
@@ -57,7 +57,7 @@ TX500 Remote > Uninstall*.
 
 ### Windows
 
-1. Download `TX500Remote-Setup-0.9.4-beta.exe` and run it.
+1. Download `TX500Remote-Setup-0.9.5-beta.exe` and run it.
 2. The installer is **not code-signed**, so Windows SmartScreen may say "Windows protected your PC": click
    *More info*, then *Run anyway*.
 3. Read and accept the licence agreement. The program is installed for your own user (no administrator
@@ -107,13 +107,18 @@ installed version at the bottom.
 Tap the **connect switch** at the top left. Next to it you see the link and the radio model
 (**TX-500MP** or **TX-500 Discovery**); the layout follows the model by itself. The app accepts only
 these two radios (`ID505` and `ID500`); anything else, such as the TS2000 protocol, is refused with a message.
-The radio's clock is set from the phone once per connection.
+The radio's clock is set from the phone once per connection and read back to check it.
 
 ## Using it
 
 - **Frequency:** turn the **rotary knob** (on a PC also with the **mouse wheel** over the knob); each click
   changes the frequency by the tuning step. **STEP + / -**
   changes the step (10 Hz to 1 MHz), an arrow under a digit shows it.
+- **Type a frequency:** tap on the frequency in the display and enter it: `7.074` is read as MHz, `7074`
+  as kHz, longer numbers as Hz (0.5 to 54 MHz). It goes to the active VFO.
+- **Bands:** **BAND + / -** goes to the next band (160 m to 6 m). The Discovery uses its own band keys; on the
+  TX-500MP the app sets the frequency and returns to the last frequency and mode you used on that band (on the
+  first visit a usual frequency, in SSB with the usual sideband). A **tap on the word BAND** opens the band list.
 - **Keys:** a **short press** switches or acts, a **long press** opens a settings window with sliders (keys
   with such a window have a small dot).
 
@@ -131,12 +136,18 @@ The radio's clock is set from the phone once per connection.
   | SPLIT (Discovery) | split on / off | |
   | CTCSS (TX-500MP) | on / off (FM only) | tone |
   | DIF | on / off | |
-  | PWR | minimum / maximum power | power slider |
+  | PWR | minimum / maximum power | power slider; on the TX-500MP also the tune power (5 to 50) |
   | TUNE (TX-500MP) | tune (**the radio transmits**); again while tuning: stop | tuner bypass |
-  | BAND + / - (Discovery) | band up / down | |
+  | BAND + / - | band up / down | (tap on the word BAND: band list) |
+  | MEM | memory channels 00 to 99 | |
 
   Functions that do not exist in the current mode are greyed out (for example VOX and CMR in CW). The
-  TX-500MP has no CAT command for the band keys and the VFO key, so they are greyed out there.
+  TX-500MP has no CAT command to switch VFOs, so the MEM key takes the place of the VFO key there; on the
+  Discovery MEM sits where the TX-500MP has TUNE.
+- **Memory channels (MEM):** the list shows frequency, mode and PRE/ATT of the channels 00 to 99, read from the
+  radio. A tap on a channel puts it into the VFO; a tap on a free channel stores the current frequency, mode and
+  PRE/ATT (after asking); a long press offers store and erase. Every write is read back to check it. The radio
+  stays in VFO mode.
 - **AF** slider: volume 0 to 100; a long press on the label mutes.
 - While transmitting, the display shows the output power on the meter, and the SWR with its value.
 - The display stays on while connected and dims after 60 s without touch; the first touch only wakes it.
@@ -159,11 +170,15 @@ This app controls a transmitter. Please read this before the first test.
 
 Confirmed on real radios so far: connecting over Bluetooth and USB (TX-500MP and Discovery), polling, tuning,
 the keys PRE / ATT, AGC, SQL, DIF and the BAND keys of the Discovery, the settings windows of VOX, NR, NB,
-CMR and MON, the mic and DIG levels, and TUNE on the TX-500MP.
+CMR and MON, the mic and DIG levels, and on the TX-500MP TUNE, the tune power, the band keys, typing a frequency
+and the memory channels.
 
 **Not yet confirmed**, so please try them and report what you see:
 
-- The **SWR** display while transmitting: since 0.9.4 it uses the scale of Lab599's own app (1 + dots / 2.92); please compare it with an external SWR meter
+- The **SWR** display while transmitting: since 0.9.4 it uses the scale 1 + dots / 2.92; please compare it with an external SWR meter
+- The **S-meter** scale (S1 to S9, then +20, +40, +60 dB; full at 24 dots): not calibrated, a comparison with a
+  signal generator would help
+- Discovery: **memory channels** (MEM)
 - Keyer speed and CTCSS tone
 - Bluetooth with the original **LiNK500MP** (before the MK2): expected to work like the MK2 and MK3
 - Discovery: **SPLIT**, VFO copy, and the VFO B mode display
