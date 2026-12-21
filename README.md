@@ -5,7 +5,7 @@
 A remote control for the **Lab599 TX-500MP** and the **TX-500 Discovery**, for **Android** and **Windows**. It talks
 to the radio over the Lab599 CAT protocol, in the style of the radios' own blue LCD, with a layout for each model.
 
-> **This is a beta (0.9.1).** It controls a transmitter. Read [Safety](#safety) before the first test, and
+> **This is a beta (0.9.2).** It controls a transmitter. Read [Safety](#safety) before the first test, and
 > [What has not been tested yet](#what-has-not-been-tested-yet-please-help) to see where your help is wanted.
 
 By HB9DUT. Not affiliated with, endorsed by, or supported by Lab599. This repository holds the documentation
@@ -25,8 +25,8 @@ compare them after the download if you like.
 
 | Platform | File |
 |---|---|
-| Android | `TX500Remote-0.9.1-beta.apk` |
-| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.1-beta.exe` |
+| Android | `TX500Remote-0.9.2-beta.apk` |
+| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.2-beta.exe` |
 
 ## Requirements
 
@@ -53,11 +53,11 @@ compare them after the download if you like.
 3. Start **TX500 Remote**. The display shows a dozing radio while you are not connected.
 
 An update installs over the old version without losing settings. To remove the app: *Settings > Apps >
-TX500 Remote > Uninstall*. The app has **no internet permission** and collects nothing.
+TX500 Remote > Uninstall*.
 
 ### Windows
 
-1. Download `TX500Remote-Setup-0.9.1-beta.exe` and run it.
+1. Download `TX500Remote-Setup-0.9.2-beta.exe` and run it.
 2. The installer is **not code-signed**, so Windows SmartScreen may say "Windows protected your PC": click
    *More info*, then *Run anyway*.
 3. Read and accept the licence agreement. The program is installed for your own user (no administrator
@@ -65,7 +65,16 @@ TX500 Remote > Uninstall*. The app has **no internet permission** and collects n
    desktop icon.
 4. Start **TX500 Remote**. To remove it: *Settings > Apps > Installed apps > TX500 Remote > Uninstall*.
 
-An update installs over the old version. The program has no network access and collects nothing.
+An update installs over the old version.
+
+### Update notice and privacy
+
+At every start the app asks GitHub whether a newer version has been released here: one request to the GitHub
+API (`api.github.com`) that carries the installed version. If there is a newer one, a dialog says so and links to
+the release page; nothing is downloaded or installed by itself. Without internet the check fails silently and
+the app works as usual. Like any visit to a web page, GitHub sees this request and your IP address (see
+GitHub's privacy statement). Apart from this check the app uses no internet connection and collects nothing;
+the radio is controlled over Bluetooth or USB only.
 
 ## Connect
 
@@ -78,7 +87,7 @@ installed version at the bottom.
 - **Bluetooth:** pair the phone with **`LiNK500MP`** in the Android Bluetooth settings first (the LiNK500MP
   must be in mode 3). The app then finds it by name. Android asks for the *Nearby devices* permission the first time.
 - **Other Bluetooth adapters (Android):** pair the adapter in the Android Bluetooth settings, then choose
-  **Bluetooth (choose device…)** and pick it from the list of paired devices (name and address are shown). The
+  **Bluetooth (choose device…)** and pick it from the list of paired devices that offer a serial port (SPP; name and address are shown). The
   choice is remembered. The app only accepts the device if the radio answers its identity request; otherwise the
   connection fails with a message. **As is, not supported:** only the LiNK500MP is supported. Support for
   another adapter is only possible if the hardware is made available to me.
