@@ -195,10 +195,6 @@ and the memory channels.
 - Bluetooth with the original **LiNK500MP** (before the MK2): expected to work like the MK2 and MK3
 - Discovery: **SPLIT**, VFO copy, and the VFO B mode display
 - The look of the idle display and of both layouts on other phones and screen sizes
-- **New safety behaviour:** the stop of a tuning run when you disconnect or leave the app, the locked controls
-  while transmitting, and the stricter DTR/RTS check when a USB port opens are tested with a simulated radio
-  only. Please try them with a dummy load. If USB no longer connects where it did before, report it with the
-  CAT log
 - **Windows:** USB (by COM port) and Bluetooth (with the LiNK500MP) have worked with the TX-500MP; the
   Discovery is expected to work like on Android but is not tried yet, nor are other USB adapters and Bluetooth setups. The program sets DTR and RTS off right after the port opens; a short blip
   while it opens can not be ruled out for every driver, so test with a dummy load first
