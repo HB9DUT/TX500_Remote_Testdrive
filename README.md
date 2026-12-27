@@ -5,7 +5,7 @@
 A remote control for the **Lab599 TX-500MP** and the **TX-500 Discovery**, for **Android** and **Windows**. It talks
 to the radio over the Lab599 CAT protocol, in the style of the radios' own blue LCD, with a layout for each model.
 
-> **This is a beta (0.9.5).** It controls a transmitter. Read [Safety](#safety) before the first test, and
+> **This is a beta (0.9.6).** It controls a transmitter. Read [Safety](#safety) before the first test, and
 > [What has not been tested yet](#what-has-not-been-tested-yet-please-help) to see where your help is wanted.
 
 By HB9DUT. Not affiliated with, endorsed by, or supported by Lab599. This repository holds the documentation
@@ -25,8 +25,8 @@ compare them after the download if you like.
 
 | Platform | File |
 |---|---|
-| Android | `TX500Remote-0.9.5-beta.apk` |
-| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.5-beta.exe` |
+| Android | `TX500Remote-0.9.6-beta.apk` |
+| Windows 10 / 11 (64 bit) | `TX500Remote-Setup-0.9.6-beta.exe` |
 
 ## Requirements
 
@@ -57,7 +57,7 @@ TX500 Remote > Uninstall*.
 
 ### Windows
 
-1. Download `TX500Remote-Setup-0.9.5-beta.exe` and run it.
+1. Download `TX500Remote-Setup-0.9.6-beta.exe` and run it.
 2. The installer is **not code-signed**, so Windows SmartScreen may say "Windows protected your PC": click
    *More info*, then *Run anyway*.
 3. Read and accept the licence agreement. The program is installed for your own user (no administrator
@@ -137,7 +137,7 @@ The radio's clock is set from the phone once per connection and read back to che
   | CTCSS (TX-500MP) | on / off (FM only) | tone |
   | DIF | on / off | |
   | PWR | minimum / maximum power | power slider; on the TX-500MP also the tune power (5 to 50) |
-  | TUNE (TX-500MP) | tune (**the radio transmits**); again while tuning: stop | tuner bypass |
+  | TUNE (TX-500MP) | tune (**the radio transmits**); again while tuning: stop | tuner bypass (while the radio transmits: only stops a tuning run) |
   | BAND + / - | band up / down | (tap on the word BAND: band list) |
   | MEM | memory channels 00 to 99 | |
 
@@ -150,6 +150,9 @@ The radio's clock is set from the phone once per connection and read back to che
   stays in VFO mode.
 - **AF** slider: volume 0 to 100; a long press on the label mutes.
 - While transmitting, the display shows the output power on the meter, and the SWR with its value.
+- **While the radio transmits, some controls do nothing:** the power slider and the PWR key, MODE, the rotary
+  knob, typing a frequency, BAND, VFO, SPLIT, the memory channels, and starting the tuner or setting it to
+  bypass. This is on purpose. A running tuning can always be stopped with TUNE.
 - The display stays on while connected and dims after 60 s without touch; the first touch only wakes it.
 - A **long press on the display** shows the CAT log (every command and answer), which helps with bug reports.
 
@@ -161,8 +164,17 @@ This app controls a transmitter. Please read this before the first test.
 - The only key that makes the radio transmit is **TUNE** on the TX-500MP (the tuner sends a short carrier).
   The app never sends the transmit command on its own, not even while connecting.
 - DTR and RTS of a USB serial port are forced off, because some drivers switch them on and that keys the radio.
-- The app switches the transmit tone off and goes back to receive (`TO0;RX;`) when it connects, disconnects, goes to the background or loses the link. A tuning run is stopped after 15 s at the latest. If the link
-  breaks while the radio transmits, the app can no longer reach it: keep the radio's own controls in reach.
+  The app checks this when it opens the port and refuses a port where it cannot confirm it.
+- The app switches the transmit tone off and goes back to receive (`TO0;RX;`) when it connects, disconnects, goes
+  to the background or loses the link. While it searches for the radio (USB on Android, "Bluetooth (automatic)" on
+  Windows) every port it tries gets this command too.
+- A tuning run is stopped after 15 s at the latest, also one that you started at the radio while the app is
+  connected. It is also stopped when you disconnect, close the app or switch to another app. On Windows a window
+  that only loses the focus keeps running; minimising or closing it stops the tuning.
+- While the app is in the background it sends nothing; what you pressed just before is dropped, not sent later.
+- While the radio transmits, the app does not change power, mode or frequency (see [Using it](#using-it)).
+- If the link breaks while the radio transmits, the app can no longer reach it: keep the radio's own controls
+  in reach.
 - You are responsible for operating your station within the rules of your licence.
 - Always remember: The DUT in HB9DUT stands for "Device Under Test" 😁
 
@@ -183,6 +195,10 @@ and the memory channels.
 - Bluetooth with the original **LiNK500MP** (before the MK2): expected to work like the MK2 and MK3
 - Discovery: **SPLIT**, VFO copy, and the VFO B mode display
 - The look of the idle display and of both layouts on other phones and screen sizes
+- **New safety behaviour:** the stop of a tuning run when you disconnect or leave the app, the locked controls
+  while transmitting, and the stricter DTR/RTS check when a USB port opens are tested with a simulated radio
+  only. Please try them with a dummy load. If USB no longer connects where it did before, report it with the
+  CAT log
 - **Windows:** USB (by COM port) and Bluetooth (with the LiNK500MP) have worked with the TX-500MP; the
   Discovery is expected to work like on Android but is not tried yet, nor are other USB adapters and Bluetooth setups. The program sets DTR and RTS off right after the port opens; a short blip
   while it opens can not be ruled out for every driver, so test with a dummy load first
@@ -194,7 +210,12 @@ and the memory channels.
 - **Cannot connect over USB:** try another cable (charge-only cables do not work), allow the USB permission
   dialog (Android), and check that the radio is on. On Windows check the COM port in the Device Manager and that
   no other program (a terminal, the radio's own software) holds it.
-- **"Radio does not answer" / "Connection lost":** the link broke; reconnect.
+- **"Radio does not answer" / "Cannot write to the radio" / "Connection lost":** the link broke; reconnect.
+- **A key or the knob does nothing:** is the radio transmitting or tuning? Some controls are locked then, see
+  [Using it](#using-it).
+- **A message ending in "port refused":** the app could not confirm that DTR and RTS are off on this USB port
+  and did not use it. If the radio transmits at that moment, unplug the cable. Please report it with the adapter
+  you use.
 - Report problems in the [Issues](../../issues) with:
   - radio model, link (Bluetooth or USB), phone model and Android version or Windows version, app version
     (long press on the logo)
