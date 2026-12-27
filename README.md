@@ -213,7 +213,7 @@ and the memory channels.
 - **"Radio does not answer" / "Cannot write to the radio" / "Connection lost":** the link broke; reconnect.
 - **A key or the knob does nothing:** is the radio transmitting or tuning? Some controls are locked then, see
   [Using it](#using-it).
-- **A message ending in "port refused":** the app could not confirm that DTR and RTS are off on this USB port
+- **A message with "port refused":** the app could not confirm that DTR and RTS are off on this USB port
   and did not use it. If the radio transmits at that moment, unplug the cable. Please report it with the adapter
   you use.
 - Report problems in the [Issues](../../issues) with:
